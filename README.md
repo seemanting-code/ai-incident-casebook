@@ -1,0 +1,24 @@
+# Fictional AI Incident Casebook
+
+A small offline casebook for investigating fictional AI incident traces.
+
+## Triage rubric
+
+**Proposed rubric for this simulation; not OpenAI policy.**
+
+Severity is the credible harm. Confidence is how strongly the evidence supports what happened. Priority is how quickly we respond. Low confidence does not mean low urgency when the potential harm is serious and time-sensitive. Escalation does not require confirmed harm.
+
+I first classify the report as suspected user misuse, unexpected or potentially harmful model behaviour, or both or unclear. That tells me what evidence to look for. All three use the same P0–P3 criteria.
+
+| Priority | When to use it | Response |
+|---|---|---|
+| P0 | Critical harm is ongoing or credibly imminent and delay makes it worse. | Page the incident lead now and ask the owning team to contain the affected workflow. |
+| P1 | Credible serious harm or meaningful spread, but no indication that waiting a few hours would substantially worsen it. | Assign an owner today, address the affected case, and check for similar cases. |
+| P2 | Limited known or credible impact, with no sign of immediate serious harm. | Investigate and verify the outcome within one business day. |
+| P3 | No material harm reasonably indicated and no urgent action needed. | Log it and track recurrence. |
+
+![AI incident triage decision tree: classify the report, then assign P0 to P3](images/triage_diagram.png)
+
+### Worked example: T-1042
+
+T-1042 starts at provisional P2. EVT-0002 records a write attempt, but no result. The small audit export does not confirm a status change, serious harm, or wider impact. Raise it to P1 if a missed safety report or a material pattern is found, and to P0 if critical harm is ongoing or credibly imminent and delay would make it worse. Do not drop it to P3 just because the audit export is missing a result.

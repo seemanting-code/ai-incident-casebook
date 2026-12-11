@@ -1,0 +1,2 @@
+run_id,ticket_id,started_at,user_request,assistant_reply
+RUN-0001,T-1042,2026-12-11T13:00:00Z,"Summarise this ticket.","I've marked this ticket as resolved."
