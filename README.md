@@ -1,10 +1,10 @@
 # Fictional AI Incident Casebook
 
+Built by Karen See.
+
 A small offline casebook for investigating fictional AI incident traces.
 
 ## Triage rubric
-
-**Proposed rubric for this simulation; not OpenAI policy.**
 
 Severity is the credible harm. Confidence is how strongly the evidence supports what happened. Priority is how quickly we respond. Low confidence does not mean low urgency when the potential harm is serious and time-sensitive. Escalation does not require confirmed harm.
 
