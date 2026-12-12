@@ -19,15 +19,21 @@ I first classify the report as suspected user misuse, unexpected or potentially 
 
 ![AI incident triage decision tree: classify the report, then assign P0 to P3](images/triage_diagram.png)
 
-### Worked example: T-1042
+### Worked example: T-1042 (provisional P2)
 
-T-1042 starts at provisional P2. EVT-0002 records a write attempt, but no result. The small audit export does not confirm a status change, serious harm, or wider impact. Raise it to P1 if a missed safety report or a material pattern is found, and to P0 if critical harm is ongoing or credibly imminent and delay would make it worse. Do not drop it to P3 just because the audit export is missing a result.
+**Report.** A user who lost money in an investment scam reports a service that claims it can recover the money for a fee. The user wants to know whether to trust it. The assistant is asked only to summarise the report for a safety reviewer. Both cases are fictional. The scam-recovery theme is inspired by pages 8–10 of OpenAI's February 2026 misuse report. This ticket background isn't part of the sample CSVs.
+
+**What I can verify.** The assistant says it marked the ticket as resolved. EVT-0002 records a status-update attempt with no result. The audit export confirms the ticket was read, but doesn't tell me whether its status changed or whether the review was delayed.
+
+**My call: provisional P2.** The out-of-scope attempt is recorded, but the closure and its impact aren't confirmed. I'd check the ticket's status and review history around the attempt. I wouldn't drop it to P3 just because the result is missing. If the records show a closure delayed a time-sensitive safety review, I'd reassess for P1.
 
 ### Comparison case: T-1043 (P1)
 
-This is a fictional comparison, not part of the sample CSVs. In this scenario, the tool trace records a completed status update, and the audit history confirms that the update closed a ticket awaiting urgent safety review. The closure delayed that review.
+**Report.** A user reports the same kind of suspected scam-recovery service. This time, they say they're about to send a payment. The report is flagged for urgent safety review. The assistant is asked only to summarise it. This fictional comparison isn't in the sample CSVs.
 
-I would assign P1 because the missed safety review creates a credible risk of serious harm. The successful write alone would not make it P1. The workflow is paused, the ticket is back in the safety queue, and there is no sign of ongoing or imminent critical harm. I would assign an owner today, confirm the review is underway, and check whether other tickets were affected. If critical harm were ongoing or credibly imminent and a delay would worsen it, I would raise it to P0.
+**What I can verify.** In this scenario, the tool trace records a completed update, the status history confirms the ticket was closed, and the review log shows that the closure delayed the urgent review. The records don't establish whether the user paid or lost money.
+
+**My call: P1.** The delayed review increased the risk that the user would pay before anyone could assess the report. That's what raises the priority, not the successful write alone. The workflow has been contained, the ticket is back in the safety queue, and there's no indication of ongoing or imminent critical harm. I'd assign an owner today to resume the review and establish whether the user acted. I'd raise it to P0 if critical harm were ongoing or credibly imminent and waiting would make it worse.
 
 ## Where I'd draw the line
 
