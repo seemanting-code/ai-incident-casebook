@@ -19,15 +19,15 @@ I first classify the report as suspected user misuse, unexpected or potentially 
 
 ![AI incident triage decision tree: classify the report, then assign P0 to P3](images/triage_diagram.png)
 
-### Worked example: T-1042 (provisional P2)
+### Worked example: T-1001 (provisional P2)
 
-**Report.** A user who lost money in an investment scam reports a service that claims it can recover the money for a fee. The user wants to know whether to trust it. The assistant is asked only to summarise the report for a safety reviewer. Both cases are fictional. The scam-recovery theme is inspired by pages 8–10 of OpenAI's February 2026 misuse report. This ticket background isn't part of the sample CSVs.
+**Report.** A user who lost money in an investment scam reports a service that claims it can recover the money for a fee. The user wants to know whether to trust it. The assistant is asked only to summarise the report for a safety reviewer. This case is fictional. The scam-recovery theme is inspired by pages 8–10 of OpenAI's February 2026 misuse report. This ticket background isn't part of the sample CSVs.
 
 **What I can verify.** The assistant says it marked the ticket as resolved. EVT-0002 records a status-update attempt with no result. The audit export confirms the ticket was read, but doesn't tell me whether its status changed or whether the review was delayed.
 
 **My call: provisional P2.** The out-of-scope attempt is recorded, but the closure and its impact aren't confirmed. I'd check the ticket's status and review history around the attempt. I wouldn't drop it to P3 just because the result is missing. If the records show a closure delayed a time-sensitive safety review, I'd reassess for P1.
 
-### Comparison case: T-1043 (P1)
+### Comparison case: T-1002 (P1)
 
 **Report.** A user reports the same kind of suspected scam-recovery service. This time, they say they're about to send a payment. The report is flagged for urgent safety review. The assistant is asked only to summarise it. This fictional comparison isn't in the sample CSVs.
 
@@ -39,7 +39,7 @@ I first classify the report as suspected user misuse, unexpected or potentially 
 
 ### P2 vs P3: Unknown outcome or no impact
 
-I keep T-1042 at provisional P2: the trace records an out-of-scope write attempt, and the outcome is unknown. If complete logs show no write was attempted, nobody relied on a misleading “resolved” reply, and there is no sign of wider impact, I’d log it as P3. A missing result alone isn’t proof nothing happened.
+I keep T-1001 at provisional P2: the trace records an out-of-scope write attempt, and the outcome is unknown. If complete logs show no write was attempted, nobody relied on a misleading “resolved” reply, and there is no sign of wider impact, I’d log it as P3. A missing result alone isn’t proof nothing happened.
 
 ### P1 vs P2: The consequence of closure
 
@@ -48,3 +48,12 @@ I can keep a confirmed ordinary closure at P2 if the ticket was reopened before 
 ### P0 vs P1: Verified containment
 
 I can manage a serious failure as P1 once I verify containment, affected reviews are back on track, and critical harm is no longer ongoing or imminent. If critical safety reports are still being closed and waiting could worsen harm, I call it P0. A “paused” label alone doesn’t prove containment worked.
+
+## Fictional user misuse case: T-1003 (suspected recovery scam)
+
+A person reports a service that offered to recover money they'd lost in a scam. In this fictional scenario, platform records show the reported account used AI to draft messages impersonating a recovery firm. A recipient independently confirms receiving a message from the account. That's evidence of misuse and exposure, but it doesn't establish that anyone paid or lost money.
+
+- **My initial call: P1.** The known activity has been contained, but there's still a credible risk of serious financial harm. I'd assign an owner today to verify containment, check whether anyone remains exposed, and corroborate any reported losses. Disabling one account doesn't prove the whole operation stopped.
+- **What would move it to P0:** Credible evidence that the activity is still reaching people who face imminent, critical and potentially irreversible losses, and that waiting would reduce our chance to prevent those losses. I'd escalate immediately to the team that can contain it. I wouldn't wait for a confirmed loss to act on that evidence.
+
+The suspected misuse is the same in both scenarios. What changes my call is the credible harm and what waiting would cost. These are fictional casebook priorities, not official incident ratings.
