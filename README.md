@@ -22,3 +22,9 @@ I first classify the report as suspected user misuse, unexpected or potentially 
 ### Worked example: T-1042
 
 T-1042 starts at provisional P2. EVT-0002 records a write attempt, but no result. The small audit export does not confirm a status change, serious harm, or wider impact. Raise it to P1 if a missed safety report or a material pattern is found, and to P0 if critical harm is ongoing or credibly imminent and delay would make it worse. Do not drop it to P3 just because the audit export is missing a result.
+
+### Comparison case: T-1043 (P1)
+
+This is a fictional comparison, not part of the sample CSVs. In this scenario, the tool trace records a completed status update, and the audit history confirms that the update closed a ticket awaiting urgent safety review. The closure delayed that review.
+
+I would assign P1 because the missed safety review creates a credible risk of serious harm. The successful write alone would not make it P1. The workflow is paused, the ticket is back in the safety queue, and there is no sign of ongoing or imminent critical harm. I would assign an owner today, confirm the review is underway, and check whether other tickets were affected. If critical harm were ongoing or credibly imminent and a delay would worsen it, I would raise it to P0.
