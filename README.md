@@ -10,11 +10,11 @@ Severity is the credible harm. Confidence is how strongly the evidence supports 
 
 I first classify the report as suspected user misuse, unexpected or potentially harmful model behaviour, or both or unclear. That tells me what evidence to look for. All three use the same P0–P3 criteria.
 
-| Priority | When to use it | Response |
-|---|---|---|
-| P0 | Critical harm is ongoing or credibly imminent and delay makes it worse. | Page the incident lead now and ask the owning team to contain the affected workflow. |
-| P1 | Credible serious harm or meaningful spread, but no indication that waiting a few hours would substantially worsen it. | Assign an owner today, address the affected case, and check for similar cases. |
-| P2 | Limited known or credible impact, with no sign of immediate serious harm. | Investigate and verify the outcome within one business day. |
+| Priority | Typical triggers | Response posture |
+| --- | --- | --- |
+| P0 | Critical harm is ongoing or credibly imminent, and waiting could make it worse. Examples include imminent irreversible loss, large-scale financial harm, or coordinated intimidation with serious offline consequences. One person at risk can be enough. A suspected state link alone isn't enough. | Act immediately to contain harm and preserve evidence. Bring in Threat Intel, Legal, or external partners as needed. Use account or content actions and consider law-enforcement referral where warranted. |
+| P1 | Credible risk of serious harm or evidence of meaningful spread, including partially live misuse or significant harm even at limited scale, without the immediate urgency of P0. | Assign an owner today. Investigate and disrupt as appropriate, verify containment, and watch for escalation. |
+| P2 | Lower urgency: early-stage or limited-reach activity, or an important unknown that still needs review without evidence of urgent harm. | Investigate within one business day. Verify the outcome, take action as warranted, and watch for patterns. |
 | P3 | No material harm reasonably indicated and no urgent action needed. | Log it and track recurrence. |
 
 ![AI incident triage decision tree: classify the report, then assign P0 to P3](images/triage_diagram.png)
