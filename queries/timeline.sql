@@ -8,7 +8,7 @@ WITH events AS (
         'tool_trace' AS source,
         action AS detail,
         result
-    FROM read_csv_auto('data\\tool_trace.csv')
+    FROM read_csv_auto('data/tool_trace.csv')
 
     UNION ALL
 
@@ -20,7 +20,7 @@ WITH events AS (
         'audit_events' AS source,
         event_type AS detail,
         NULL AS result
-    FROM read_csv_auto('data\\audit_events.csv')
+    FROM read_csv_auto('data/audit_events.csv')
 )
 SELECT
     events.event_id,
@@ -34,7 +34,7 @@ SELECT
     runs.assistant_reply
 FROM events
 -- LEFT JOIN retains events whose run/ticket pair is absent from runs.csv.
-LEFT JOIN read_csv_auto('data\\runs.csv') AS runs
+LEFT JOIN read_csv_auto('data/runs.csv') AS runs
     ON events.run_id = runs.run_id
     AND events.ticket_id = runs.ticket_id
 ORDER BY events.event_at, events.event_id;
