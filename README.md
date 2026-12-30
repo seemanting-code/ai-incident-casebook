@@ -2,6 +2,10 @@
 
 Built by Karen See.
 
+**Question:** How do you prioritise an AI incident when harm is credible but evidence is incomplete?
+**Result:** A P0–P3 rubric separating severity, confidence, and urgency, worked through fictional cases — including a provisional P2 kept open because a missing result is not proof nothing happened.
+**Limit:** Fictional cases and judgement calls, not measured outcomes or official incident ratings.
+
 An offline casebook for investigating fictional AI incident traces.
 
 ## Triage rubric
